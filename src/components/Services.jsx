@@ -9,7 +9,7 @@ const ServiceBlock = ({ title, icon: Icon, details, color }) => {
     <motion.div
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      className="relative flex-1 group min-h-[60vh] border-r border-white/5 last:border-r-0 overflow-hidden flex flex-col justify-end p-12 transition-all duration-700 backdrop-blur-md"
+      className="relative flex-1 group min-h-[40vh] md:min-h-[60vh] border-b md:border-b-0 md:border-r border-white/5 last:border-b-0 md:last:border-r-0 overflow-hidden flex flex-col justify-end p-8 md:p-12 transition-all duration-700 backdrop-blur-md"
       animate={{ 
         flex: isHovered ? 1.5 : 1,
         backgroundColor: isHovered ? 'rgba(255, 255, 255, 0.03)' : 'rgba(255, 255, 255, 0)' 
@@ -21,8 +21,8 @@ const ServiceBlock = ({ title, icon: Icon, details, color }) => {
         style={{ background: `radial-gradient(circle, ${color} 0%, transparent 50%)` }}
       />
 
-      <div className="absolute top-12 left-12 opacity-10 group-hover:opacity-40 transition-opacity duration-700">
-        <Icon size={120} className="drop-shadow-[0_0_20px_rgba(255,255,255,0.5)]" />
+      <div className="absolute top-8 left-8 md:top-12 md:left-12 opacity-10 group-hover:opacity-40 transition-opacity duration-700">
+        <Icon size={80} className="md:w-[120px] md:h-[120px] drop-shadow-[0_0_20px_rgba(255,255,255,0.5)]" />
       </div>
 
       <div className="relative z-10">
@@ -30,8 +30,8 @@ const ServiceBlock = ({ title, icon: Icon, details, color }) => {
           animate={{ y: isHovered ? -20 : 0 }}
           className="mb-4"
         >
-          <div className="w-12 h-[2px] bg-gradient-to-r from-accent to-accent/20 mb-6 shadow-[0_0_10px_rgba(255,45,45,0.8)]" />
-          <h3 className="text-5xl md:text-7xl font-heading font-black text-light leading-none">
+          <div className="w-10 md:w-12 h-[2px] bg-gradient-to-r from-accent to-accent/20 mb-4 md:mb-6 shadow-[0_0_10px_rgba(255,45,45,0.8)]" />
+          <h3 className="text-3xl md:text-5xl lg:text-7xl font-heading font-black text-light leading-none">
             {title}
           </h3>
         </motion.div>
@@ -42,12 +42,12 @@ const ServiceBlock = ({ title, icon: Icon, details, color }) => {
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
-              className="mt-6"
+              className="mt-4 md:mt-6"
             >
-              <ul className="space-y-3">
+              <ul className="space-y-2 md:space-y-3">
                 {details.map((detail, i) => (
-                  <li key={i} className="flex items-center gap-3 text-light/80 text-lg">
-                    <ArrowUpRight size={16} className="text-accent" />
+                  <li key={i} className="flex items-center gap-3 text-light/80 text-base md:text-lg">
+                    <ArrowUpRight size={14} className="md:w-4 md:h-4 text-accent" />
                     {detail}
                   </li>
                 ))}

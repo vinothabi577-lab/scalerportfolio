@@ -9,33 +9,42 @@ const Loader = ({ onLoaded }) => {
     const totalFrames = 240;
     let loadedCount = 0;
 
+    // Batch preloading with concurrency control — prevents browser from
+    // choking on 240 simultaneous HTTP requests which saturates the connection pool
     const preloadImages = async () => {
-      const promises = [];
-      for (let i = 1; i <= totalFrames; i++) {
-        const img = new Image();
-        const frameNum = String(i).padStart(3, '0');
-        img.src = `/frames/ezgif-frame-${frameNum}.jpg`;
-        
-        const promise = new Promise((resolve) => {
-          img.onload = () => {
-            loadedCount++;
-            setProgress(Math.round((loadedCount / totalFrames) * 100));
-            resolve();
-          };
-          img.onerror = () => {
-            loadedCount++;
-            setProgress(Math.round((loadedCount / totalFrames) * 100));
-            resolve();
-          };
-        });
-        promises.push(promise);
+      const BATCH_SIZE = 12; // Load 12 frames at a time
+
+      for (let batch = 0; batch < totalFrames; batch += BATCH_SIZE) {
+        const promises = [];
+        const end = Math.min(batch + BATCH_SIZE, totalFrames);
+
+        for (let i = batch; i < end; i++) {
+          const img = new Image();
+          const frameNum = String(i + 1).padStart(3, '0');
+          img.src = `/frames/ezgif-frame-${frameNum}.jpg`;
+
+          const promise = new Promise((resolve) => {
+            img.onload = () => {
+              loadedCount++;
+              setProgress(Math.round((loadedCount / totalFrames) * 100));
+              resolve();
+            };
+            img.onerror = () => {
+              loadedCount++;
+              setProgress(Math.round((loadedCount / totalFrames) * 100));
+              resolve();
+            };
+          });
+          promises.push(promise);
+        }
+
+        await Promise.all(promises);
       }
 
-      await Promise.all(promises);
       setTimeout(() => {
         setIsDone(true);
         setTimeout(onLoaded, 800);
-      }, 1000);
+      }, 500);
     };
 
     preloadImages();

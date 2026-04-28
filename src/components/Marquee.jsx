@@ -12,9 +12,9 @@ const Marquee = () => {
   const x2 = useTransform(scrollYProgress, [0, 1], [-1000, 0]);
 
   return (
-    <section ref={container} className="bg-dark py-40 overflow-hidden relative">
-      <div className="flex flex-col gap-10">
-        <motion.div style={{ x: x1 }} className="flex whitespace-nowrap gap-20">
+    <section ref={container} className="bg-dark py-20 md:py-40 overflow-hidden relative">
+      <div className="flex flex-col gap-4 md:gap-10">
+        <motion.div style={{ x: x1 }} className="flex whitespace-nowrap gap-10 md:gap-20">
           {[...Array(6)].map((_, i) => (
             <span key={i} className="text-giant text-transparent opacity-20" style={{ WebkitTextStroke: "1px #f1f1f1" }}>
               SELECTED WORK SELECTED WORK
@@ -22,7 +22,7 @@ const Marquee = () => {
           ))}
         </motion.div>
         
-        <motion.div style={{ x: x2 }} className="flex whitespace-nowrap gap-20">
+        <motion.div style={{ x: x2 }} className="flex whitespace-nowrap gap-10 md:gap-20">
           {[...Array(6)].map((_, i) => (
             <span key={i} className="text-giant text-accent">
               CREATIVE DIRECTION DIGITAL DESIGN
@@ -30,7 +30,7 @@ const Marquee = () => {
           ))}
         </motion.div>
 
-        <motion.div style={{ x: x1 }} className="flex whitespace-nowrap gap-20">
+        <motion.div style={{ x: x1 }} className="flex whitespace-nowrap gap-10 md:gap-20">
           {[...Array(6)].map((_, i) => (
             <span key={i} className="text-giant text-transparent opacity-20" style={{ WebkitTextStroke: "1px #f1f1f1" }}>
               VIDEO EDITING WEB DEVELOPMENT

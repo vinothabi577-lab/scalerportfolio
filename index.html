@@ -4,10 +4,24 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Vinoth — Creative Developer & Video Editor. Building digital experiences that don't just look good, they perform." />
     <title>VINOTH | Creative Developer & Video Editor</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,100..900;1,100..900&family=Inter:wght@100..900&display=swap" rel="stylesheet">
+
+    <!-- Preconnect to font origin — saves ~100ms on font fetch -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <!-- Load fonts with display=swap so text renders immediately with fallback -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,100..900;1,100..900&family=Inter:wght@100..900&display=swap" rel="stylesheet" />
+
+    <!-- Preload the first hero frame so it's ready before JS even runs -->
+    <link rel="preload" as="image" href="/frames/ezgif-frame-001.jpg" />
+
+    <!-- Inline critical dark background to prevent white flash -->
+    <style>
+      html, body, #root { background-color: #0a0a0a !important; }
+      body { margin: 0; color: #f1f1f1; }
+    </style>
   </head>
   <body class="bg-[#0a0a0a]">
     <div id="root"></div>

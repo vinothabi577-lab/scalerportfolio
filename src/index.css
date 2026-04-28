@@ -21,6 +21,9 @@ body {
   color: #f1f1f1;
   overflow-x: hidden;
   position: relative;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeSpeed;
 }
 
 body::before {
@@ -34,6 +37,7 @@ body::before {
               radial-gradient(circle at 100% 100%, rgba(255, 45, 45, 0.05) 0%, rgba(10, 10, 10, 0) 50%);
   pointer-events: none;
   z-index: 0;
+  will-change: transform; /* Promote to own layer — avoids repainting behind scrolling content */
 }
 
 #root {
@@ -96,6 +100,7 @@ canvas {
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(255, 255, 255, 0.05);
   transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  contain: layout style; /* CSS containment — helps browser skip unnecessary relayouts */
 }
 
 .glass-panel:hover {
@@ -125,4 +130,48 @@ canvas {
   60% { transform: translate(2px, 2px) }
   80% { transform: translate(2px, -2px) }
   100% { transform: translate(0) }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 12s linear infinite;
+}
+
+/* Noise overlay — inlined data URI instead of external fetch to grainy-gradients.vercel.app
+   This eliminates an extra DNS lookup + HTTP request on every page load */
+.noise-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 256px 256px;
+  opacity: 0.02;
+  pointer-events: none;
+  z-index: 9999;
+  will-change: transform; /* Promote to GPU layer — prevents main thread repaints */
+}
+
+/* GPU-promote heavy animation targets */
+.hero-content {
+  will-change: transform;
+}
+
+/* Reduce motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .noise-overlay {
+    display: none;
+  }
 }
